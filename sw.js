@@ -1,6 +1,6 @@
 // Shell is cached on install; plan.json and nutrition.json are fetched network-first
 // so weekly updates show up as soon as the phone is online, with the cached copy offline.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data';
 const FONTS = 'fonts';
