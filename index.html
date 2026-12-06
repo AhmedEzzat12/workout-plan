@@ -65,7 +65,18 @@ button{font:inherit;color:inherit}
     <p class="rule" id="rule"></p>
     <p id="phase"></p>
   </div>
+  <div class="sect" role="group" aria-label="Section" id="sect">
+    <button type="button" data-sec="train" aria-pressed="true">التمرين</button>
+    <button type="button" data-sec="food" aria-pressed="false">التغذية</button>
+  </div>
 </header>
+
+<style>
+.sect{display:flex;max-width:440px;margin:12px 0 4px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.sect button{flex:1;border:0;background:transparent;min-height:44px;font-weight:700;font-size:15px;cursor:pointer}
+.sect button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sect button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+</style>
 
 <style>
 .tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 0;border-bottom:1px solid var(--line)}
@@ -79,7 +90,13 @@ button{font:inherit;color:inherit}
 .dayhead .prog{margin-inline-start:auto;font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:center}
 .reset{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:36px;padding:0 10px;font-size:13px;cursor:pointer}
 </style>
-<nav class="tabs" aria-label="Days"><div class="wrap row" id="tabs"></div></nav>
+<style>
+.tabs .chip{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;color:var(--ink);font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.tabs .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs .chip.today::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+.tabs .chip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+<nav class="tabs" aria-label="Days"><div class="wrap row" id="tabs"></div><div class="wrap row" id="ntabs" hidden></div></nav>
 
 <style>
 .list{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:10px 0 28px}
@@ -115,13 +132,52 @@ button{font:inherit;color:inherit}
 .sec{grid-column:1/-1;margin:10px 0 0;font-size:15px;font-weight:600;color:var(--mute)}
 .msg{padding:40px 0;color:var(--mute);text-align:center}
 </style>
+<style>
+.nday{padding-bottom:28px}
+.ntable{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:10px}
+.ntable thead th{text-align:start;font-size:13px;font-weight:600;color:var(--mute);padding:10px 14px;border-bottom:1px solid var(--line)}
+.ntable tbody tr>*{border-top:1px solid var(--line)}
+.ntable tbody:first-of-type tr:first-child>*{border-top:0}
+.ntable tbody:not(:first-of-type) tr:first-child>*{border-top:2px solid var(--line)}
+.ntable .ml{text-align:start;vertical-align:top;padding:12px 14px;font-size:16px;font-weight:700;width:22%}
+.ntable .tm{display:block;font-size:13px;font-weight:600;color:var(--red);unicode-bidi:isolate}
+.ntable .mnote{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-top:4px}
+.ntable td{padding:10px 14px;vertical-align:top;font-size:16px}
+.ntable .amt{font-weight:600;width:30%;unicode-bidi:plaintext}
+.ntable .nnote{display:block;margin-top:6px;font-size:13px;background:var(--tint);border-radius:8px;padding:4px 10px}
+.nrh{margin:18px 0 0;font-size:15px;font-weight:600;color:var(--mute)}
+.nrules{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.nrules li{display:flex;gap:8px;align-items:flex-start;font-size:15px}
+.nrules li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--red);margin-top:9px}
+@media(max-width:599px){
+  .ntable,.ntable tbody{display:block}
+  .ntable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ntable tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%)}
+  .ntable .ml{grid-column:1/-1;width:auto;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;background:var(--stage);padding:10px 14px}
+  .ntable .mnote{flex-basis:100%;margin:0}
+  .ntable td{display:block;padding:10px 6px;padding-inline-start:14px}
+  .ntable .amt{width:auto;padding-inline:6px 14px;text-align:end}
+  .ntable tbody tr:first-child td{border-top:0}
+}
+</style>
 <main class="wrap">
-  <div class="dayhead">
-    <h2 id="dayTitle"></h2>
-    <span class="sub" id="daySub"></span>
-    <span class="prog"><span id="prog"></span><button type="button" class="reset" id="reset"></button></span>
+  <div id="train">
+    <div class="dayhead">
+      <h2 id="dayTitle"></h2>
+      <span class="sub" id="daySub"></span>
+      <span class="prog"><span id="prog"></span><button type="button" class="reset" id="reset"></button></span>
+    </div>
+    <div class="list" id="list"><p class="msg">…</p></div>
   </div>
-  <div class="list" id="list"><p class="msg">…</p></div>
+  <div id="food" class="nday" hidden>
+    <div class="dayhead">
+      <h2 id="nTitle"></h2>
+      <span class="sub" id="nSub"></span>
+    </div>
+    <div id="nBody"><p class="msg">…</p></div>
+    <h3 class="nrh" id="nRulesH"></h3>
+    <ul class="nrules" id="nRules"></ul>
+  </div>
 </main>
 
 <style>

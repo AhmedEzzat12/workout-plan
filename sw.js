@@ -1,15 +1,17 @@
-// Shell is cached on install; plan.json is fetched network-first so weekly
-// updates show up as soon as the phone is online, with the cached copy offline.
-const VERSION = 'v2';
+// Shell is cached on install; plan.json and nutrition.json are fetched network-first
+// so weekly updates show up as soon as the phone is online, with the cached copy offline.
+const VERSION = 'v3';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data';
 const FONTS = 'fonts';
 const SHELL_FILES = ['./', 'index.html', 'app.js', 'anim.js', 'manifest.webmanifest', 'icon-192.png', 'apple-touch-icon.png'];
+const DATA_FILES = ['plan.json', 'nutrition.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(Promise.all([
     caches.open(SHELL).then(c => c.addAll(SHELL_FILES)),
-    caches.open(DATA).then(c => fetch('plan.json', { cache: 'no-cache' }).then(r => r.ok && c.put('plan.json', r)).catch(() => {}))
+    caches.open(DATA).then(c => Promise.all(DATA_FILES.map(f =>
+      fetch(f, { cache: 'no-cache' }).then(r => r.ok && c.put(f, r)).catch(() => {}))))
   ]).then(() => self.skipWaiting()));
 });
 
@@ -24,12 +26,12 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  if (url.origin === location.origin && url.pathname.endsWith('/plan.json')) {
+  const dataFile = url.origin === location.origin && DATA_FILES.find(f => url.pathname.endsWith('/' + f));
+  if (dataFile) {
     e.respondWith(fetch(req).then(res => {
-      const copy = res.clone();
-      caches.open(DATA).then(c => c.put('plan.json', copy));
+      if (res.ok) { const copy = res.clone(); caches.open(DATA).then(c => c.put(dataFile, copy)); }
       return res;
-    }).catch(() => caches.open(DATA).then(c => c.match('plan.json'))));
+    }).catch(() => caches.open(DATA).then(c => c.match(dataFile))));
     return;
   }
 

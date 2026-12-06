@@ -1,0 +1,1229 @@
+{
+  "schema": 1,
+  "week": 1,
+  "updated": "2026-12-06",
+  "intro": {
+    "ar": "أسبوع البداية: 3 وجبات في مواعيد ثابتة ومن غير سناكس. الطبخ 3 مرات: الأحد بالليل، والأربع، والجمعة.",
+    "en": "Starting week: 3 meals at fixed times, no snacks. Cooking 3 times: Sunday night, Wednesday and Friday."
+  },
+  "days": [
+    {
+      "id": "mon",
+      "date": "2026-12-07",
+      "label": {
+        "ar": "الاتنين",
+        "en": "Mon"
+      },
+      "sub": {
+        "ar": "من طبخة الأحد بالليل",
+        "en": "From Sunday night's cook"
+      },
+      "meals": [
+        {
+          "meal": {
+            "ar": "الفطار",
+            "en": "Breakfast"
+          },
+          "time": {
+            "ar": "10 ص",
+            "en": "10 am"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "شوفان مطبوخ في لبن خالي الدسم (قرفة أو ستيفيا لو حابب)",
+                "en": "Oats cooked in skimmed milk (cinnamon or stevia if you like)"
+              },
+              "amount": {
+                "ar": "80 جم شوفان + 200 مل لبن",
+                "en": "80 g oats + 200 ml milk"
+              }
+            },
+            {
+              "food": {
+                "ar": "بيض مسلوق",
+                "en": "Boiled eggs"
+              },
+              "amount": {
+                "ar": "2 بيضة",
+                "en": "2 eggs"
+              }
+            },
+            {
+              "food": {
+                "ar": "سلطة ملونة بزيت زيتون",
+                "en": "Mixed salad with olive oil"
+              },
+              "amount": {
+                "ar": "كوب + 5 جم زيت",
+                "en": "1 cup + 5 g oil"
+              }
+            }
+          ]
+        },
+        {
+          "meal": {
+            "ar": "الغدا",
+            "en": "Lunch"
+          },
+          "time": {
+            "ar": "3:30 م",
+            "en": "3:30 pm"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "رز مسلوق",
+                "en": "Boiled rice"
+              },
+              "amount": {
+                "ar": "120 جم",
+                "en": "120 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "صدور فراخ مشوية من غير جلد",
+                "en": "Grilled skinless chicken breast"
+              },
+              "amount": {
+                "ar": "150 جم",
+                "en": "150 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "كوسة أو فاصوليا خضرا سوتيه بزيت زيتون",
+                "en": "Zucchini or green beans sautéed in olive oil"
+              },
+              "amount": {
+                "ar": "كوب + 5 جم زيت",
+                "en": "1 cup + 5 g oil"
+              }
+            },
+            {
+              "food": {
+                "ar": "سلطة خضرا",
+                "en": "Green salad"
+              },
+              "amount": {
+                "ar": "كوب",
+                "en": "1 cup"
+              }
+            },
+            {
+              "food": {
+                "ar": "فاكهة",
+                "en": "Fruit"
+              },
+              "amount": {
+                "ar": "ثمرة متوسطة",
+                "en": "1 medium piece"
+              }
+            }
+          ]
+        },
+        {
+          "meal": {
+            "ar": "العشا",
+            "en": "Dinner"
+          },
+          "time": {
+            "ar": "9:30 م",
+            "en": "9:30 pm"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "زبادي خالي الدسم",
+                "en": "Fat-free yogurt"
+              },
+              "amount": {
+                "ar": "150 جم",
+                "en": "150 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "بليلة مسلوقة",
+                "en": "Boiled whole wheat (belila)"
+              },
+              "amount": {
+                "ar": "60 جم",
+                "en": "60 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "لوز",
+                "en": "Almonds"
+              },
+              "amount": {
+                "ar": "15 جم (حوالي 12 حباية)",
+                "en": "15 g (about 12)"
+              }
+            },
+            {
+              "food": {
+                "ar": "فاكهة",
+                "en": "Fruit"
+              },
+              "amount": {
+                "ar": "ثمرة متوسطة",
+                "en": "1 medium piece"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tue",
+      "date": "2026-12-08",
+      "label": {
+        "ar": "التلات",
+        "en": "Tue"
+      },
+      "sub": {
+        "ar": "من طبخة الأحد بالليل",
+        "en": "From Sunday night's cook"
+      },
+      "meals": [
+        {
+          "meal": {
+            "ar": "الفطار",
+            "en": "Breakfast"
+          },
+          "time": {
+            "ar": "10 ص",
+            "en": "10 am"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "شوفان مطبوخ في لبن خالي الدسم (قرفة أو ستيفيا لو حابب)",
+                "en": "Oats cooked in skimmed milk (cinnamon or stevia if you like)"
+              },
+              "amount": {
+                "ar": "80 جم شوفان + 200 مل لبن",
+                "en": "80 g oats + 200 ml milk"
+              }
+            },
+            {
+              "food": {
+                "ar": "بيض مسلوق",
+                "en": "Boiled eggs"
+              },
+              "amount": {
+                "ar": "2 بيضة",
+                "en": "2 eggs"
+              }
+            },
+            {
+              "food": {
+                "ar": "سلطة ملونة بزيت زيتون",
+                "en": "Mixed salad with olive oil"
+              },
+              "amount": {
+                "ar": "كوب + 5 جم زيت",
+                "en": "1 cup + 5 g oil"
+              }
+            }
+          ]
+        },
+        {
+          "meal": {
+            "ar": "الغدا",
+            "en": "Lunch"
+          },
+          "time": {
+            "ar": "3:30 م",
+            "en": "3:30 pm"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "رز مسلوق",
+                "en": "Boiled rice"
+              },
+              "amount": {
+                "ar": "120 جم",
+                "en": "120 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "صدور فراخ مشوية من غير جلد",
+                "en": "Grilled skinless chicken breast"
+              },
+              "amount": {
+                "ar": "150 جم",
+                "en": "150 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "كوسة أو فاصوليا خضرا سوتيه بزيت زيتون",
+                "en": "Zucchini or green beans sautéed in olive oil"
+              },
+              "amount": {
+                "ar": "كوب + 5 جم زيت",
+                "en": "1 cup + 5 g oil"
+              }
+            },
+            {
+              "food": {
+                "ar": "سلطة خضرا",
+                "en": "Green salad"
+              },
+              "amount": {
+                "ar": "كوب",
+                "en": "1 cup"
+              }
+            },
+            {
+              "food": {
+                "ar": "فاكهة",
+                "en": "Fruit"
+              },
+              "amount": {
+                "ar": "ثمرة متوسطة",
+                "en": "1 medium piece"
+              }
+            }
+          ]
+        },
+        {
+          "meal": {
+            "ar": "العشا",
+            "en": "Dinner"
+          },
+          "time": {
+            "ar": "9:30 م",
+            "en": "9:30 pm"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "زبادي خالي الدسم",
+                "en": "Fat-free yogurt"
+              },
+              "amount": {
+                "ar": "150 جم",
+                "en": "150 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "بليلة مسلوقة",
+                "en": "Boiled whole wheat (belila)"
+              },
+              "amount": {
+                "ar": "60 جم",
+                "en": "60 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "لوز",
+                "en": "Almonds"
+              },
+              "amount": {
+                "ar": "15 جم (حوالي 12 حباية)",
+                "en": "15 g (about 12)"
+              }
+            },
+            {
+              "food": {
+                "ar": "فاكهة",
+                "en": "Fruit"
+              },
+              "amount": {
+                "ar": "ثمرة متوسطة",
+                "en": "1 medium piece"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wed",
+      "date": "2026-12-09",
+      "label": {
+        "ar": "الأربع",
+        "en": "Wed"
+      },
+      "sub": {
+        "ar": "من طبخة الأربع",
+        "en": "From Wednesday's cook"
+      },
+      "meals": [
+        {
+          "meal": {
+            "ar": "الفطار",
+            "en": "Breakfast"
+          },
+          "time": {
+            "ar": "10 ص",
+            "en": "10 am"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "شوفان مطبوخ في لبن خالي الدسم (قرفة أو ستيفيا لو حابب)",
+                "en": "Oats cooked in skimmed milk (cinnamon or stevia if you like)"
+              },
+              "amount": {
+                "ar": "80 جم شوفان + 200 مل لبن",
+                "en": "80 g oats + 200 ml milk"
+              }
+            },
+            {
+              "food": {
+                "ar": "جبنة قريش",
+                "en": "Cottage cheese (areesh)"
+              },
+              "amount": {
+                "ar": "100 جم",
+                "en": "100 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "خيار وطماطم بزيت زيتون",
+                "en": "Cucumber and tomato with olive oil"
+              },
+              "amount": {
+                "ar": "كوب + 5 جم زيت",
+                "en": "1 cup + 5 g oil"
+              }
+            }
+          ]
+        },
+        {
+          "meal": {
+            "ar": "الغدا",
+            "en": "Lunch"
+          },
+          "time": {
+            "ar": "3:30 م",
+            "en": "3:30 pm"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "مكرونة مسلوقة بصلصة طماطم بيتي",
+                "en": "Boiled pasta with homemade tomato sauce"
+              },
+              "amount": {
+                "ar": "150 جم (الصلصة بـ5 جم زيت)",
+                "en": "150 g (sauce with 5 g oil)"
+              }
+            },
+            {
+              "food": {
+                "ar": "صدور فراخ مشوية مكعبات",
+                "en": "Grilled chicken breast, cubed"
+              },
+              "amount": {
+                "ar": "150 جم",
+                "en": "150 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "سلطة ملونة",
+                "en": "Mixed salad"
+              },
+              "amount": {
+                "ar": "كوب",
+                "en": "1 cup"
+              }
+            },
+            {
+              "food": {
+                "ar": "سلطة خضرا",
+                "en": "Green salad"
+              },
+              "amount": {
+                "ar": "كوب",
+                "en": "1 cup"
+              }
+            },
+            {
+              "food": {
+                "ar": "فاكهة",
+                "en": "Fruit"
+              },
+              "amount": {
+                "ar": "ثمرة متوسطة",
+                "en": "1 medium piece"
+              }
+            }
+          ]
+        },
+        {
+          "meal": {
+            "ar": "العشا",
+            "en": "Dinner"
+          },
+          "time": {
+            "ar": "9:30 م",
+            "en": "9:30 pm"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "عيش بلدي أسمر",
+                "en": "Brown baladi bread"
+              },
+              "amount": {
+                "ar": "نص رغيف (60 جم)",
+                "en": "Half a loaf (60 g)"
+              }
+            },
+            {
+              "food": {
+                "ar": "تونة في مية مصفاة بليمون وبصل",
+                "en": "Tuna in water, drained, with lemon and onion"
+              },
+              "amount": {
+                "ar": "علبة (80 جم)",
+                "en": "1 can (80 g)"
+              }
+            },
+            {
+              "food": {
+                "ar": "سلطة ملونة بزيت زيتون",
+                "en": "Mixed salad with olive oil"
+              },
+              "amount": {
+                "ar": "كوب + 5 جم زيت",
+                "en": "1 cup + 5 g oil"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thu",
+      "date": "2026-12-10",
+      "label": {
+        "ar": "الخميس",
+        "en": "Thu"
+      },
+      "sub": {
+        "ar": "من طبخة الأربع",
+        "en": "From Wednesday's cook"
+      },
+      "meals": [
+        {
+          "meal": {
+            "ar": "الفطار",
+            "en": "Breakfast"
+          },
+          "time": {
+            "ar": "10 ص",
+            "en": "10 am"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "شوفان مطبوخ في لبن خالي الدسم (قرفة أو ستيفيا لو حابب)",
+                "en": "Oats cooked in skimmed milk (cinnamon or stevia if you like)"
+              },
+              "amount": {
+                "ar": "80 جم شوفان + 200 مل لبن",
+                "en": "80 g oats + 200 ml milk"
+              }
+            },
+            {
+              "food": {
+                "ar": "جبنة قريش",
+                "en": "Cottage cheese (areesh)"
+              },
+              "amount": {
+                "ar": "100 جم",
+                "en": "100 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "خيار وطماطم بزيت زيتون",
+                "en": "Cucumber and tomato with olive oil"
+              },
+              "amount": {
+                "ar": "كوب + 5 جم زيت",
+                "en": "1 cup + 5 g oil"
+              }
+            }
+          ]
+        },
+        {
+          "meal": {
+            "ar": "الغدا",
+            "en": "Lunch"
+          },
+          "time": {
+            "ar": "3:30 م",
+            "en": "3:30 pm"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "مكرونة مسلوقة بصلصة طماطم بيتي",
+                "en": "Boiled pasta with homemade tomato sauce"
+              },
+              "amount": {
+                "ar": "150 جم (الصلصة بـ5 جم زيت)",
+                "en": "150 g (sauce with 5 g oil)"
+              }
+            },
+            {
+              "food": {
+                "ar": "صدور فراخ مشوية مكعبات",
+                "en": "Grilled chicken breast, cubed"
+              },
+              "amount": {
+                "ar": "150 جم",
+                "en": "150 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "سلطة ملونة",
+                "en": "Mixed salad"
+              },
+              "amount": {
+                "ar": "كوب",
+                "en": "1 cup"
+              }
+            },
+            {
+              "food": {
+                "ar": "سلطة خضرا",
+                "en": "Green salad"
+              },
+              "amount": {
+                "ar": "كوب",
+                "en": "1 cup"
+              }
+            },
+            {
+              "food": {
+                "ar": "فاكهة",
+                "en": "Fruit"
+              },
+              "amount": {
+                "ar": "ثمرة متوسطة",
+                "en": "1 medium piece"
+              }
+            }
+          ]
+        },
+        {
+          "meal": {
+            "ar": "العشا",
+            "en": "Dinner"
+          },
+          "time": {
+            "ar": "9:30 م",
+            "en": "9:30 pm"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "عيش بلدي أسمر",
+                "en": "Brown baladi bread"
+              },
+              "amount": {
+                "ar": "نص رغيف (60 جم)",
+                "en": "Half a loaf (60 g)"
+              }
+            },
+            {
+              "food": {
+                "ar": "تونة في مية مصفاة بليمون وبصل",
+                "en": "Tuna in water, drained, with lemon and onion"
+              },
+              "amount": {
+                "ar": "علبة (80 جم)",
+                "en": "1 can (80 g)"
+              }
+            },
+            {
+              "food": {
+                "ar": "سلطة ملونة بزيت زيتون",
+                "en": "Mixed salad with olive oil"
+              },
+              "amount": {
+                "ar": "كوب + 5 جم زيت",
+                "en": "1 cup + 5 g oil"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fri",
+      "date": "2026-12-11",
+      "label": {
+        "ar": "الجمعة",
+        "en": "Fri"
+      },
+      "sub": {
+        "ar": "من طبخة الجمعة",
+        "en": "From Friday's cook"
+      },
+      "meals": [
+        {
+          "meal": {
+            "ar": "الفطار",
+            "en": "Breakfast"
+          },
+          "time": {
+            "ar": "10 ص",
+            "en": "10 am"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "عيش بلدي أسمر",
+                "en": "Brown baladi bread"
+              },
+              "amount": {
+                "ar": "نص رغيف (60 جم)",
+                "en": "Half a loaf (60 g)"
+              }
+            },
+            {
+              "food": {
+                "ar": "فول مدمس بزيت زيتون وكمون",
+                "en": "Fava beans with olive oil and cumin"
+              },
+              "amount": {
+                "ar": "5 معالق كبيرة + 5 جم زيت",
+                "en": "5 tbsp + 5 g oil"
+              }
+            },
+            {
+              "food": {
+                "ar": "بيض مسلوق",
+                "en": "Boiled egg"
+              },
+              "amount": {
+                "ar": "بيضة",
+                "en": "1 egg"
+              }
+            },
+            {
+              "food": {
+                "ar": "سلطة",
+                "en": "Salad"
+              },
+              "amount": {
+                "ar": "كوب",
+                "en": "1 cup"
+              }
+            }
+          ]
+        },
+        {
+          "meal": {
+            "ar": "الغدا: فتة",
+            "en": "Lunch: fatta"
+          },
+          "time": {
+            "ar": "3:30 م",
+            "en": "3:30 pm"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "رز",
+                "en": "Rice"
+              },
+              "amount": {
+                "ar": "120 جم",
+                "en": "120 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "عيش محمص في الفرن من غير سمن",
+                "en": "Oven-toasted bread, no ghee"
+              },
+              "amount": {
+                "ar": "30 جم",
+                "en": "30 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "صلصة طماطم بخل وتوم، بزيت زيتون بدل الزبدة",
+                "en": "Tomato sauce with vinegar and garlic, olive oil instead of butter"
+              },
+              "amount": {
+                "ar": "5 جم زيت",
+                "en": "5 g oil"
+              }
+            },
+            {
+              "food": {
+                "ar": "لحمة كندوز مسلوقة متشال دهنها",
+                "en": "Boiled lean beef, fat trimmed"
+              },
+              "amount": {
+                "ar": "120 جم",
+                "en": "120 g"
+              },
+              "note": {
+                "ar": "دي حصة اللحمة الحمرا الوحيدة في الأسبوع",
+                "en": "The only red-meat portion this week"
+              }
+            },
+            {
+              "food": {
+                "ar": "زبادي خالي الدسم",
+                "en": "Fat-free yogurt"
+              },
+              "amount": {
+                "ar": "100 جم",
+                "en": "100 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "سلطة",
+                "en": "Salad"
+              },
+              "amount": {
+                "ar": "كوب",
+                "en": "1 cup"
+              }
+            },
+            {
+              "food": {
+                "ar": "فاكهة",
+                "en": "Fruit"
+              },
+              "amount": {
+                "ar": "ثمرة متوسطة",
+                "en": "1 medium piece"
+              }
+            }
+          ]
+        },
+        {
+          "meal": {
+            "ar": "العشا",
+            "en": "Dinner"
+          },
+          "time": {
+            "ar": "9:30 م",
+            "en": "9:30 pm"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "عيش بلدي أسمر",
+                "en": "Brown baladi bread"
+              },
+              "amount": {
+                "ar": "نص رغيف (60 جم)",
+                "en": "Half a loaf (60 g)"
+              }
+            },
+            {
+              "food": {
+                "ar": "جبنة قريش",
+                "en": "Cottage cheese (areesh)"
+              },
+              "amount": {
+                "ar": "100 جم",
+                "en": "100 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "طماطم وخيار بزيت زيتون",
+                "en": "Tomato and cucumber with olive oil"
+              },
+              "amount": {
+                "ar": "كوب + 5 جم زيت",
+                "en": "1 cup + 5 g oil"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sat",
+      "date": "2026-12-12",
+      "label": {
+        "ar": "السبت",
+        "en": "Sat"
+      },
+      "sub": {
+        "ar": "من طبخة الجمعة",
+        "en": "From Friday's cook"
+      },
+      "meals": [
+        {
+          "meal": {
+            "ar": "الفطار",
+            "en": "Breakfast"
+          },
+          "time": {
+            "ar": "10 ص",
+            "en": "10 am"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "شوفان مطبوخ في لبن خالي الدسم (قرفة أو ستيفيا لو حابب)",
+                "en": "Oats cooked in skimmed milk (cinnamon or stevia if you like)"
+              },
+              "amount": {
+                "ar": "80 جم شوفان + 200 مل لبن",
+                "en": "80 g oats + 200 ml milk"
+              }
+            },
+            {
+              "food": {
+                "ar": "بيض مسلوق",
+                "en": "Boiled eggs"
+              },
+              "amount": {
+                "ar": "2 بيضة",
+                "en": "2 eggs"
+              }
+            },
+            {
+              "food": {
+                "ar": "سلطة ملونة بزيت زيتون",
+                "en": "Mixed salad with olive oil"
+              },
+              "amount": {
+                "ar": "كوب + 5 جم زيت",
+                "en": "1 cup + 5 g oil"
+              }
+            }
+          ]
+        },
+        {
+          "meal": {
+            "ar": "الغدا",
+            "en": "Lunch"
+          },
+          "time": {
+            "ar": "3:30 م",
+            "en": "3:30 pm"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "بانيه فراخ في الاير فراير (بياض بيض وبقسماط، من غير زيت)",
+                "en": "Air-fried chicken panée (egg white and breadcrumbs, no oil)"
+              },
+              "amount": {
+                "ar": "150 جم",
+                "en": "150 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "بطاطس فرن",
+                "en": "Oven potatoes"
+              },
+              "amount": {
+                "ar": "150 جم",
+                "en": "150 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "خضار مشوي",
+                "en": "Grilled vegetables"
+              },
+              "amount": {
+                "ar": "كوب",
+                "en": "1 cup"
+              }
+            },
+            {
+              "food": {
+                "ar": "سلطة خضرا",
+                "en": "Green salad"
+              },
+              "amount": {
+                "ar": "كوب",
+                "en": "1 cup"
+              }
+            },
+            {
+              "food": {
+                "ar": "فاكهة",
+                "en": "Fruit"
+              },
+              "amount": {
+                "ar": "ثمرة متوسطة",
+                "en": "1 medium piece"
+              }
+            }
+          ]
+        },
+        {
+          "meal": {
+            "ar": "العشا",
+            "en": "Dinner"
+          },
+          "time": {
+            "ar": "9:30 م",
+            "en": "9:30 pm"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "عيش بلدي أسمر",
+                "en": "Brown baladi bread"
+              },
+              "amount": {
+                "ar": "نص رغيف (60 جم)",
+                "en": "Half a loaf (60 g)"
+              }
+            },
+            {
+              "food": {
+                "ar": "تونة في مية مصفاة بليمون وبصل",
+                "en": "Tuna in water, drained, with lemon and onion"
+              },
+              "amount": {
+                "ar": "علبة (80 جم)",
+                "en": "1 can (80 g)"
+              }
+            },
+            {
+              "food": {
+                "ar": "سلطة ملونة بزيت زيتون",
+                "en": "Mixed salad with olive oil"
+              },
+              "amount": {
+                "ar": "كوب + 5 جم زيت",
+                "en": "1 cup + 5 g oil"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sun",
+      "date": "2026-12-13",
+      "label": {
+        "ar": "الأحد",
+        "en": "Sun"
+      },
+      "sub": {
+        "ar": "من طبخة الجمعة. قيس وزنك الصبح قبل الفطار",
+        "en": "From Friday's cook. Weigh yourself in the morning before breakfast"
+      },
+      "meals": [
+        {
+          "meal": {
+            "ar": "الفطار",
+            "en": "Breakfast"
+          },
+          "time": {
+            "ar": "10 ص",
+            "en": "10 am"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "شوفان مطبوخ في لبن خالي الدسم (قرفة أو ستيفيا لو حابب)",
+                "en": "Oats cooked in skimmed milk (cinnamon or stevia if you like)"
+              },
+              "amount": {
+                "ar": "80 جم شوفان + 200 مل لبن",
+                "en": "80 g oats + 200 ml milk"
+              }
+            },
+            {
+              "food": {
+                "ar": "بيض مسلوق",
+                "en": "Boiled eggs"
+              },
+              "amount": {
+                "ar": "2 بيضة",
+                "en": "2 eggs"
+              }
+            },
+            {
+              "food": {
+                "ar": "سلطة ملونة بزيت زيتون",
+                "en": "Mixed salad with olive oil"
+              },
+              "amount": {
+                "ar": "كوب + 5 جم زيت",
+                "en": "1 cup + 5 g oil"
+              }
+            }
+          ]
+        },
+        {
+          "meal": {
+            "ar": "الغدا",
+            "en": "Lunch"
+          },
+          "time": {
+            "ar": "3:30 م",
+            "en": "3:30 pm"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "بانيه فراخ في الاير فراير (بياض بيض وبقسماط، من غير زيت)",
+                "en": "Air-fried chicken panée (egg white and breadcrumbs, no oil)"
+              },
+              "amount": {
+                "ar": "150 جم",
+                "en": "150 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "بطاطس فرن",
+                "en": "Oven potatoes"
+              },
+              "amount": {
+                "ar": "150 جم",
+                "en": "150 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "خضار مشوي",
+                "en": "Grilled vegetables"
+              },
+              "amount": {
+                "ar": "كوب",
+                "en": "1 cup"
+              }
+            },
+            {
+              "food": {
+                "ar": "سلطة خضرا",
+                "en": "Green salad"
+              },
+              "amount": {
+                "ar": "كوب",
+                "en": "1 cup"
+              }
+            },
+            {
+              "food": {
+                "ar": "فاكهة",
+                "en": "Fruit"
+              },
+              "amount": {
+                "ar": "ثمرة متوسطة",
+                "en": "1 medium piece"
+              }
+            }
+          ]
+        },
+        {
+          "meal": {
+            "ar": "العشا",
+            "en": "Dinner"
+          },
+          "time": {
+            "ar": "9:30 م",
+            "en": "9:30 pm"
+          },
+          "items": [
+            {
+              "food": {
+                "ar": "زبادي خالي الدسم",
+                "en": "Fat-free yogurt"
+              },
+              "amount": {
+                "ar": "150 جم",
+                "en": "150 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "بليلة مسلوقة",
+                "en": "Boiled whole wheat (belila)"
+              },
+              "amount": {
+                "ar": "60 جم",
+                "en": "60 g"
+              }
+            },
+            {
+              "food": {
+                "ar": "لوز",
+                "en": "Almonds"
+              },
+              "amount": {
+                "ar": "15 جم (حوالي 12 حباية)",
+                "en": "15 g (about 12)"
+              }
+            },
+            {
+              "food": {
+                "ar": "فاكهة",
+                "en": "Fruit"
+              },
+              "amount": {
+                "ar": "ثمرة متوسطة",
+                "en": "1 medium piece"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "ar": "كل الأوزان بعد الطبخ.",
+      "en": "All weights are after cooking."
+    },
+    {
+      "ar": "زيت زيتون بس، 5 جم (معلقة صغيرة) في الوجبة. من غير سمن ولا زبدة.",
+      "en": "Olive oil only, 5 g (1 tsp) per meal. No ghee or butter."
+    },
+    {
+      "ar": "ممنوع العصير حتى الفريش، والسكر، والمقلي، واللحوم المصنعة، وأكل المطاعم.",
+      "en": "No juice (even fresh), sugar, fried food, processed meat or restaurant food."
+    },
+    {
+      "ar": "ثمرتين فاكهة في اليوم بالكتير، تتاكل كاملة.",
+      "en": "Two pieces of fruit a day at most, eaten whole."
+    },
+    {
+      "ar": "القهوة والشاي بستيفيا، ولبن خالي الدسم لو حابب.",
+      "en": "Coffee and tea with stevia, skimmed milk if you like."
+    },
+    {
+      "ar": "3 لتر مية في اليوم، ونوم 7 ساعات.",
+      "en": "3 litres of water a day, 7 hours of sleep."
+    },
+    {
+      "ar": "لو جعت بين الوجبات: كوب مية، وبعدين ثمرة فاكهة.",
+      "en": "Hungry between meals: a glass of water, then a piece of fruit."
+    },
+    {
+      "ar": "مشي هادي 20 دقيقة كل يوم، أو الجيم بداله في أيامه.",
+      "en": "Easy 20-minute walk daily, or the gym instead on gym days."
+    }
+  ]
+}

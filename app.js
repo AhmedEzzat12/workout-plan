@@ -4,12 +4,20 @@
       prog: (d, t) => `${d} من ${t}`, reset: 'ابدأ اليوم من جديد', updated: d => `آخر تحديث للخطة: ${d}`,
       loadErr: 'مش قادر أحمّل الخطة. اتأكد إنك متصل بالإنترنت أول مرة تفتح فيها التطبيق.',
       iosInstall: 'ثبّتها على الموبايل: من Safari دوس زرار المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية».',
-      installAsk: 'ثبّت التطبيق على الموبايل عشان يفتح من غير المتصفح.', installBtn: 'تثبيت' },
+      installAsk: 'ثبّت التطبيق على الموبايل عشان يفتح من غير المتصفح.', installBtn: 'تثبيت',
+      secTrain: 'التمرين', secFood: 'التغذية', foodTitle: 'أكل أحمد',
+      foodUpdated: d => `آخر تحديث للجدول: ${d}`, rules: 'قواعد عامة',
+      colMeal: 'الوجبة', colFood: 'الأكل', colAmount: 'الكمية', dateLoc: 'ar-EG-u-nu-latn',
+      foodErr: 'مش قادر أحمّل جدول الأكل. اتأكد إنك متصل بالإنترنت أول مرة تفتح فيها التطبيق.' },
     en: { title: "Ahmed's training", week: n => `Week ${n}`, video: 'Video', done: 'Done', notDone: 'Done?',
       prog: (d, t) => `${d} of ${t}`, reset: 'Restart today', updated: d => `Plan last updated: ${d}`,
       loadErr: "Couldn't load the plan. Make sure you're online the first time you open the app.",
       iosInstall: 'Install it: in Safari tap Share, then "Add to Home Screen".',
-      installAsk: 'Install the app so it opens without the browser.', installBtn: 'Install' }
+      installAsk: 'Install the app so it opens without the browser.', installBtn: 'Install',
+      secTrain: 'Training', secFood: 'Nutrition', foodTitle: "Ahmed's nutrition",
+      foodUpdated: d => `Meal plan last updated: ${d}`, rules: 'General rules',
+      colMeal: 'Meal', colFood: 'Food', colAmount: 'Amount', dateLoc: 'en-GB',
+      foodErr: "Couldn't load the meal plan. Make sure you're online the first time you open the app." }
   };
 
   const $ = id => document.getElementById(id);
@@ -33,12 +41,27 @@
   const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
   const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
 
+  // Section: 'train' (workout, plan.json) or 'food' (nutrition, nutrition.json).
+  let nutri = null, nutriErr = false;
+  const FOOD_HASH = 'nutrition';
+  let section = location.hash.slice(1) === FOOD_HASH ? 'food'
+    : location.hash.length > 1 ? 'train'
+    : store.get('fit:section') === 'food' ? 'food' : 'train';
+
   function renderChrome() {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.title = t().title;
-    $('title').textContent = t().title;
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    document.querySelectorAll('#sect button').forEach(b => {
+      b.textContent = b.dataset.sec === 'food' ? t().secFood : t().secTrain;
+      b.setAttribute('aria-pressed', String(b.dataset.sec === section));
+    });
+    const food = section === 'food';
+    $('train').hidden = food; $('tabs').hidden = food;
+    $('food').hidden = !food; $('ntabs').hidden = !food;
+    if (food) { renderFoodChrome(); return; }
+    $('title').textContent = t().title;
     if (!plan) return;
     $('week').textContent = t().week(plan.week);
     $('rule').textContent = tx(plan.rule);
@@ -118,12 +141,106 @@
     if (!b || b.dataset.lang === lang) return;
     lang = b.dataset.lang;
     store.set('fit:lang', lang);
-    renderChrome();
-    if (plan) renderDay();
+    renderSection();
     renderInstall();
   });
 
-  window.addEventListener('hashchange', () => plan && renderDay());
+  // ---- Nutrition ----
+  const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  let nday = null;
+
+  function renderFoodChrome() {
+    $('title').textContent = t().foodTitle;
+    $('rule').hidden = true;
+    if (!nutri) { $('week').textContent = ''; $('phase').textContent = ''; $('updated').textContent = ''; return; }
+    $('week').textContent = t().week(nutri.week);
+    $('phase').textContent = tx(nutri.intro);
+    $('updated').textContent = t().foodUpdated(nutri.updated);
+  }
+
+  function pickDay() {
+    const days = nutri.days;
+    if (nday && days.some(d => d.id === nday)) return nday;
+    const today = days.find(d => d.date === todayISO());
+    if (today) return today.id;
+    const saved = store.get('fit:nday');
+    return days.some(d => d.id === saved) ? saved : days[0].id;
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return '';
+    try { return new Date(iso + 'T12:00:00').toLocaleDateString(t().dateLoc, { day: 'numeric', month: 'long' }); }
+    catch (e) { return ''; }
+  }
+
+  function renderFood() {
+    renderFoodChrome();
+    if (!nutri) {
+      $('ntabs').innerHTML = '';
+      $('nTitle').textContent = ''; $('nSub').textContent = ''; $('nRules').innerHTML = ''; $('nRulesH').textContent = '';
+      $('nBody').innerHTML = `<p class="msg">${esc(nutriErr ? t().foodErr : '…')}</p>`;
+      return;
+    }
+    nday = pickDay();
+    const today = todayISO();
+    $('ntabs').innerHTML = nutri.days.map(d =>
+      `<button type="button" class="chip${d.date === today ? ' today' : ''}" data-nday="${esc(d.id)}" aria-pressed="${d.id === nday}">${esc(tx(d.label))}</button>`).join('');
+    const sel = $('ntabs').querySelector('[aria-pressed="true"]');
+    if (sel) try { sel.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+    const day = nutri.days.find(d => d.id === nday);
+    $('nTitle').textContent = [tx(day.label), fmtDate(day.date)].filter(Boolean).join(' ');
+    $('nSub').textContent = tx(day.sub);
+    const head = `<thead><tr><th scope="col">${esc(t().colMeal)}</th><th scope="col">${esc(t().colFood)}</th><th scope="col">${esc(t().colAmount)}</th></tr></thead>`;
+    const groups = (day.meals || []).map(m => {
+      const items = m.items || [];
+      if (!items.length) return '';
+      const label = `<th scope="rowgroup" class="ml" rowspan="${items.length}">${esc(tx(m.meal))}` +
+        (m.time ? `<span class="tm">${esc(tx(m.time))}</span>` : '') +
+        (m.note ? `<span class="mnote">${esc(tx(m.note))}</span>` : '') + '</th>';
+      return '<tbody>' + items.map((it, i) =>
+        `<tr>${i === 0 ? label : ''}<td>${esc(tx(it.food))}${it.note ? `<span class="nnote">${esc(tx(it.note))}</span>` : ''}</td><td class="amt">${esc(tx(it.amount))}</td></tr>`).join('') + '</tbody>';
+    }).join('');
+    $('nBody').innerHTML = `<table class="ntable">${head}${groups}</table>`;
+    const rules = nutri.rules || [];
+    $('nRulesH').textContent = rules.length ? t().rules : '';
+    $('nRules').innerHTML = rules.map(r => `<li>${esc(tx(r))}</li>`).join('');
+  }
+
+  $('ntabs').addEventListener('click', e => {
+    const b = e.target.closest('[data-nday]');
+    if (!b) return;
+    nday = b.dataset.nday;
+    store.set('fit:nday', nday);
+    renderFood();
+  });
+
+  function renderSection() {
+    renderChrome();
+    if (section === 'food') renderFood();
+    else if (plan) renderDay();
+  }
+
+  function setSection(sec) {
+    section = sec;
+    store.set('fit:section', sec);
+    const hash = sec === 'food' ? FOOD_HASH : (store.get('fit:tab') || (plan ? plan.tabs[0].id : ''));
+    history.replaceState(null, '', location.pathname + location.search + (hash ? '#' + hash : ''));
+    renderSection();
+    window.scrollTo(0, 0);
+  }
+
+  $('sect').addEventListener('click', e => {
+    const b = e.target.closest('button[data-sec]');
+    if (b && b.dataset.sec !== section) setSection(b.dataset.sec);
+  });
+
+  window.addEventListener('hashchange', () => {
+    const h = location.hash.slice(1);
+    if (h === FOOD_HASH) section = 'food';
+    else if (plan && plan.tabs.some(x => x.id === h)) section = 'train';
+    store.set('fit:section', section);
+    renderSection();
+  });
 
   // Install prompt
   let deferred = null;
@@ -150,9 +267,13 @@
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 
-  renderChrome();
+  renderSection();
   fetch('plan.json', { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(p => { plan = p; renderChrome(); renderDay(); renderInstall(); })
+    .then(p => { plan = p; renderSection(); renderInstall(); })
     .catch(() => { $('list').innerHTML = `<p class="msg">${esc(t().loadErr)}</p>`; });
+  fetch('nutrition.json', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(n => { if (!n || !Array.isArray(n.days) || !n.days.length) throw new Error('empty'); nutri = n; if (section === 'food') renderSection(); })
+    .catch(() => { nutriErr = true; if (section === 'food') renderSection(); });
 }
