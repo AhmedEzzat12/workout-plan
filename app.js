@@ -8,7 +8,10 @@
       secTrain: 'التمرين', secFood: 'التغذية', foodTitle: 'التغذية',
       foodUpdated: d => `آخر تحديث للجدول: ${d}`, rules: 'قواعد عامة',
       colMeal: 'الوجبة', colFood: 'الأكل', colAmount: 'الكمية', dateLoc: 'ar-EG-u-nu-latn',
-      foodErr: 'مش قادر أحمّل جدول الأكل. اتأكد إنك متصل بالإنترنت أول مرة تفتح فيها التطبيق.' },
+      foodErr: 'مش قادر أحمّل جدول الأكل. اتأكد إنك متصل بالإنترنت أول مرة تفتح فيها التطبيق.',
+      refresh: 'تحديث التطبيق', refreshing: 'جاري التحديث…', refreshOffline: 'التحديث محتاج إنترنت.',
+      howInstall: 'إزاي أثبّت التطبيق؟', macInstall: 'ثبّتها على الماك: في Safari افتح قايمة File واختار «Add to Dock».',
+      anyInstall: 'من قايمة المتصفح اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».' },
     en: { title: 'Training', week: n => `Week ${n}`, video: 'Video', done: 'Done', notDone: 'Done?',
       prog: (d, t) => `${d} of ${t}`, reset: 'Restart today', updated: d => `Plan last updated: ${d}`,
       loadErr: "Couldn't load the plan. Make sure you're online the first time you open the app.",
@@ -17,7 +20,10 @@
       secTrain: 'Training', secFood: 'Nutrition', foodTitle: 'Nutrition',
       foodUpdated: d => `Meal plan last updated: ${d}`, rules: 'General rules',
       colMeal: 'Meal', colFood: 'Food', colAmount: 'Amount', dateLoc: 'en-GB',
-      foodErr: "Couldn't load the meal plan. Make sure you're online the first time you open the app." }
+      foodErr: "Couldn't load the meal plan. Make sure you're online the first time you open the app.",
+      refresh: 'Update app', refreshing: 'Updating…', refreshOffline: 'Updating needs an internet connection.',
+      howInstall: 'How to install', macInstall: 'Install it on your Mac: in Safari open the File menu and choose "Add to Dock".',
+      anyInstall: 'From the browser menu choose "Install app" or "Add to Home Screen".' }
   };
 
   const $ = id => document.getElementById(id);
@@ -243,13 +249,19 @@
   });
 
   // Install prompt
-  let deferred = null;
+  let deferred = null, installHelp = false;
   const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const ua = navigator.userAgent;
+  const isIOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const isMacSafari = !isIOS && /Macintosh/.test(ua) && /Safari\//.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua);
   function renderInstall() {
     const box = $('install');
-    if (standalone() || store.get('fit:installX') === '1' || !(deferred || isIOS)) { box.classList.remove('show'); return; }
-    $('installText').textContent = deferred ? t().installAsk : t().iosInstall;
+    $('refresh').textContent = t().refresh;
+    $('howInstall').textContent = t().howInstall;
+    $('howInstall').hidden = standalone();
+    const hint = isIOS || isMacSafari;
+    if (standalone() || (!installHelp && (store.get('fit:installX') === '1' || !(deferred || hint)))) { box.classList.remove('show'); return; }
+    $('installText').textContent = deferred ? t().installAsk : isIOS ? t().iosInstall : isMacSafari ? t().macInstall : t().anyInstall;
     $('installBtn').hidden = !deferred;
     $('installBtn').textContent = t().installBtn;
     box.classList.add('show');
@@ -261,11 +273,47 @@
     try { await deferred.userChoice; } catch (e) {}
     deferred = null; renderInstall();
   });
-  $('installX').addEventListener('click', () => { store.set('fit:installX', '1'); renderInstall(); });
+  $('installX').addEventListener('click', () => { installHelp = false; store.set('fit:installX', '1'); renderInstall(); });
+  $('howInstall').addEventListener('click', () => { installHelp = true; renderInstall(); $('install').scrollIntoView({ block: 'nearest' }); });
 
+  // Service worker: look for a new version on every open, and reload once when a new one takes over.
+  let swReg = null;
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloading) return;
+      reloading = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register('sw.js').then(r => { swReg = r; }).catch(() => {});
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && swReg) swReg.update().catch(() => {});
+    });
   }
+
+  // "Update app": drop the service worker and its caches, refetch the files past the
+  // browser cache, then reload. Fonts stay cached.
+  const APP_FILES = ['./', 'index.html', 'app.js', 'anim.js', 'sw.js', 'manifest.webmanifest', 'plan.json', 'nutrition.json'];
+  $('refresh').addEventListener('click', async () => {
+    const btn = $('refresh');
+    if (!navigator.onLine) { $('refreshMsg').textContent = t().refreshOffline; return; }
+    btn.disabled = true;
+    btn.textContent = t().refreshing;
+    try {
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(r => r.unregister()));
+      }
+      if (window.caches) {
+        const keys = await caches.keys();
+        await Promise.all(keys.filter(k => k !== 'fonts').map(k => caches.delete(k)));
+      }
+      await Promise.all(APP_FILES.map(f => fetch(f, { cache: 'reload' }).catch(() => {})));
+    } catch (e) {}
+    location.replace(location.pathname + '?v=' + Date.now() + location.hash);
+  });
+  if (/[?&]v=\d+/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
 
   renderSection();
   fetch('plan.json', { cache: 'no-cache' })

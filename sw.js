@@ -1,6 +1,6 @@
 // Shell is cached on install; plan.json and nutrition.json are fetched network-first
 // so weekly updates show up as soon as the phone is online, with the cached copy offline.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data';
 const FONTS = 'fonts';
@@ -9,7 +9,8 @@ const DATA_FILES = ['plan.json', 'nutrition.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(Promise.all([
-    caches.open(SHELL).then(c => c.addAll(SHELL_FILES)),
+    // cache: 'reload' skips the browser's HTTP cache, so a new version never stores old files.
+    caches.open(SHELL).then(c => c.addAll(SHELL_FILES.map(f => new Request(f, { cache: 'reload' })))),
     caches.open(DATA).then(c => Promise.all(DATA_FILES.map(f =>
       fetch(f, { cache: 'no-cache' }).then(r => r.ok && c.put(f, r)).catch(() => {}))))
   ]).then(() => self.skipWaiting()));

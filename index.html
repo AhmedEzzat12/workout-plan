@@ -187,12 +187,20 @@ button{font:inherit;color:inherit}
 .install p{margin:0;flex:1;font-size:14px;color:var(--ink)}
 .install button{min-height:40px;border-radius:8px;border:0;background:var(--ink);color:var(--bg);padding:0 14px;font-weight:600;cursor:pointer}
 .install .x{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools .reset{color:var(--ink)}
+.tools .reset:disabled{opacity:.6;cursor:default}
 </style>
 <footer class="wrap foot">
   <div class="install" id="install">
     <p id="installText"></p>
     <button type="button" id="installBtn" hidden></button>
     <button type="button" class="x" id="installX" aria-label="Close">✕</button>
+  </div>
+  <div class="tools">
+    <button type="button" class="reset" id="refresh">تحديث التطبيق</button>
+    <button type="button" class="reset" id="howInstall">إزاي أثبّت التطبيق؟</button>
+    <span id="refreshMsg"></span>
   </div>
   <div id="updated"></div>
 </footer>
