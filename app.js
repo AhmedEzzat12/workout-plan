@@ -42,6 +42,7 @@
     if (!plan) return;
     $('week').textContent = t().week(plan.week);
     $('rule').textContent = tx(plan.rule);
+    $('rule').hidden = !plan.rule;
     $('phase').textContent = tx(plan.phase);
     $('updated').textContent = t().updated(plan.updated);
     $('reset').textContent = t().reset;

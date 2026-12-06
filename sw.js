@@ -1,6 +1,6 @@
 // Shell is cached on install; plan.json is fetched network-first so weekly
 // updates show up as soon as the phone is online, with the cached copy offline.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data';
 const FONTS = 'fonts';
