@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تمرين أحمد</title>
+<meta name="theme-color" content="#17191c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="تمرين">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm coach's card, short and direct, nothing to read twice.
+   IDEA: the laminated exercise chart pinned to a gym wall, one card per move.
+   PICTURE: every card leads with a looping figure doing the move.
+   COLOUR and TYPE: chalk white, iron black, bumper-plate red for what moves; IBM Plex Sans Arabic.
+   LAYOUT: phone first, one column of cards under sticky day tabs; two columns from 760px. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3f4f5,#101113);--card:light-dark(#fff,#1a1c1f);--ink:light-dark(#17191c,#eceef0);
+  --mute:light-dark(#5d636b,#9aa1aa);--line:light-dark(#dfe2e6,#2b2e33);--stage:light-dark(#eceef1,#22252a);
+  --red:light-dark(#e0372a,#ff5a47);--steel:light-dark(#9aa0a8,#5f656e);--tint:light-dark(#fdecea,#3a1f1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:18px 0 6px}
+.top h1{margin:0;font-size:28px;line-height:1.1;font-weight:700}
+.wk{font-size:13px;color:var(--mute);margin-top:2px}
+.lang{margin-inline-start:auto;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.lang button{border:0;background:transparent;min-width:48px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.brief{display:grid;gap:8px;margin:10px 0 4px}
+.brief p{margin:0;font-size:15px;color:var(--mute)}
+.brief .rule{color:var(--ink);font-weight:600;display:flex;gap:8px;align-items:flex-start}
+.brief .rule::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--red);margin-top:8px}
+</style>
+<header class="wrap">
+  <div class="top">
+    <div>
+      <h1 id="title">تمرين أحمد</h1>
+      <div class="wk" id="week"></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ar" aria-pressed="true">ع</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <div class="brief">
+    <p class="rule" id="rule"></p>
+    <p id="phase"></p>
+  </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 0;border-bottom:1px solid var(--line)}
+.tabs .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs .row::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--card)}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dayhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:18px 0 4px}
+.dayhead h2{margin:0;font-size:20px}
+.dayhead .sub{color:var(--mute);font-size:15px}
+.dayhead .prog{margin-inline-start:auto;font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.reset{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:36px;padding:0 10px;font-size:13px;cursor:pointer}
+</style>
+<nav class="tabs" aria-label="Days"><div class="wrap row" id="tabs"></div></nav>
+
+<style>
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:10px 0 28px}
+@media(min-width:760px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card.done{opacity:.6}
+.stage{background:var(--stage);aspect-ratio:4/3;max-height:240px;width:100%;display:grid;place-items:center}
+.stage svg{width:100%;height:100%;max-height:240px}
+.stage .lb{stroke:var(--ink);stroke-width:7;stroke-linecap:round;fill:none}
+.stage .lb.torso{stroke-width:8}
+.stage .lb.far{opacity:.35}
+.stage .hd{fill:var(--ink)}
+.stage .ns{fill:var(--stage)}
+.stage .eq{stroke:var(--steel);stroke-width:6;stroke-linecap:round;fill:none}
+.stage .eq.thin{stroke-width:3.5}
+.stage .eqf{fill:var(--steel)}.stage .eqf.soft{opacity:.35}
+.stage .fl{stroke:var(--line);stroke-width:3}
+.stage .cu{fill:var(--red);opacity:.3}
+.stage .mk{fill:var(--red)}.stage .mk.bar{stroke:var(--red);stroke-width:6;stroke-linecap:round}
+.stage .cb{stroke:var(--steel);stroke-width:2;stroke-dasharray:3 4}
+.stage .pulse{fill:var(--red)}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.nm{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.nm h3{margin:0;font-size:20px;line-height:1.25}
+.sets{font-weight:700;font-size:15px;color:var(--red);white-space:nowrap;unicode-bidi:isolate}
+.cues{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:16px}
+.note{margin:0;font-size:14px;background:var(--tint);border-radius:10px;padding:8px 12px}
+.act{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
+.btn.ok[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:focus-visible,.tabs a:focus-visible,.lang button:focus-visible,.reset:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sec{grid-column:1/-1;margin:10px 0 0;font-size:15px;font-weight:600;color:var(--mute)}
+.msg{padding:40px 0;color:var(--mute);text-align:center}
+</style>
+<main class="wrap">
+  <div class="dayhead">
+    <h2 id="dayTitle"></h2>
+    <span class="sub" id="daySub"></span>
+    <span class="prog"><span id="prog"></span><button type="button" class="reset" id="reset"></button></span>
+  </div>
+  <div class="list" id="list"><p class="msg">…</p></div>
+</main>
+
+<style>
+.foot{padding:4px 0 32px;color:var(--mute);font-size:13px;display:grid;gap:10px}
+.install{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;gap:10px;align-items:center}
+.install.show{display:flex}
+.install p{margin:0;flex:1;font-size:14px;color:var(--ink)}
+.install button{min-height:40px;border-radius:8px;border:0;background:var(--ink);color:var(--bg);padding:0 14px;font-weight:600;cursor:pointer}
+.install .x{background:transparent;color:var(--mute);border:1px solid var(--line)}
+</style>
+<footer class="wrap foot">
+  <div class="install" id="install">
+    <p id="installText"></p>
+    <button type="button" id="installBtn" hidden></button>
+    <button type="button" class="x" id="installX" aria-label="Close">✕</button>
+  </div>
+  <div id="updated"></div>
+</footer>
+
+<script src="anim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

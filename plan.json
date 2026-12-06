@@ -1,0 +1,352 @@
+{
+  "schema": 1,
+  "week": 1,
+  "updated": "2026-12-06",
+  "phase": {
+    "ar": "رجوع بعد انقطاع: أول أسبوعين مجموعة واحدة بس من كل تمرين وبوزن خفيف. المفروض تخلّص وإنت حاسس إنك تقدر تعمل أكتر.",
+    "en": "Coming back after a long break: weeks 1-2 are one set per exercise, light weight. Finish feeling you could do more."
+  },
+  "rule": {
+    "ar": "الضغط: ما تحبسش نفسك وإنت بترفع. ازفر مع المجهود.",
+    "en": "Blood pressure: never hold your breath while lifting. Breathe out on the effort."
+  },
+  "tabs": [
+    {
+      "id": "a",
+      "label": { "ar": "يوم A", "en": "Day A" },
+      "sub": { "ar": "الإثنين والجمعة", "en": "Monday and Friday" },
+      "items": ["treadmill", "legCurl", "chestPress", "lowRow", "gluteBridge", "birdDog", "cooldown"]
+    },
+    {
+      "id": "b",
+      "label": { "ar": "يوم B", "en": "Day B" },
+      "sub": { "ar": "الأربعاء", "en": "Wednesday" },
+      "items": ["bike", "latPulldown", "hipThrust", "rdl", "shoulderPress", "deadBug", "cooldown"]
+    },
+    {
+      "id": "home",
+      "label": { "ar": "في البيت", "en": "Home" },
+      "sub": { "ar": "لما ما تقدرش تروح الجيم", "en": "When you can't get to the gym" },
+      "items": ["brisk", "bottleRow", "wallPushup", "gluteBridge", "bottleHinge", "deadBug", "calfRaise"]
+    },
+    {
+      "id": "neck",
+      "label": { "ar": "رقبة وظهر", "en": "Neck & back" },
+      "sub": { "ar": "كل يوم، 8 دقايق وسط الشغل", "en": "Daily, 8 minutes during work" },
+      "items": [
+        "chinTuck", "neckRot", "chestStretch", "seatedTwist", "catCow", "hipFlexor", "hamstring", "hourly",
+        { "heading": { "ar": "اختياري: قاع الحوض والتنفس", "en": "Optional: pelvic floor and breathing" } },
+        "pelvicFloor", "breathing"
+      ]
+    }
+  ],
+  "exercises": {
+    "treadmill": {
+      "anim": "walk",
+      "name": { "ar": "مشاية", "en": "Treadmill" },
+      "sets": { "ar": "12-15 دقيقة", "en": "12-15 min" },
+      "cues": {
+        "ar": ["إيقاع سريع تقدر تتكلم فيه بجمل قصيرة.", "ده الإحماء والكارديو مع بعض.", "زوّد الدقايق قبل ما تزوّد السرعة."],
+        "en": ["Brisk pace, you can still talk in short sentences.", "This is warm-up and cardio together.", "Add minutes before you add speed."]
+      },
+      "video": "treadmill walking proper form beginners"
+    },
+    "bike": {
+      "anim": "bike",
+      "name": { "ar": "دراجة ثابتة", "en": "Stationary bike" },
+      "sets": { "ar": "12-15 دقيقة", "en": "12-15 min" },
+      "cues": {
+        "ar": ["مقاومة خفيفة لمتوسطة، وسرعة ثابتة.", "الركبة مثنية شوية تحت، مش مفرودة على الآخر.", "كتفك مرتخي وقبضتك خفيفة."],
+        "en": ["Light to moderate resistance, steady pace.", "Knee slightly bent at the bottom, not fully locked.", "Shoulders relaxed, light grip."]
+      },
+      "note": {
+        "ar": "علّي الكرسي لحد ما الركبة تبقى مثنية شوية والدواسة تحت. الكرسي الواطي بيتعب الركبة.",
+        "en": "Raise the seat until your knee is slightly bent with the pedal at the bottom. A low seat strains the knee."
+      },
+      "video": "stationary bike seat height setup"
+    },
+    "cooldown": {
+      "anim": "walk",
+      "name": { "ar": "مشي خفيف للتهدئة", "en": "Easy cool-down walk" },
+      "sets": { "ar": "5-10 دقايق", "en": "5-10 min" },
+      "cues": {
+        "ar": ["بطّئ تدريجياً.", "خلّي النفس يهدى.", "الختام الهادي بيساعد الضغط ينزل براحة."],
+        "en": ["Slow down gradually.", "Let your breathing settle.", "A calm finish helps blood pressure come down smoothly."]
+      },
+      "video": "cool down walk after workout"
+    },
+    "legCurl": {
+      "anim": "legCurl",
+      "name": { "ar": "ثني الرجل جالساً", "en": "Seated leg curl" },
+      "sets": { "ar": "1 × 12-15", "en": "1 × 12-15" },
+      "cues": {
+        "ar": ["الأسطوانة تحت فوق الكعب مباشرة.", "اثني رجلك لتحت ولورا بهدوء.", "ارجع ببطء، ما تسيبش الوزن يقع.", "ازفر وإنت بتثني."],
+        "en": ["Roller sits just above your heels.", "Curl your legs down and back, smoothly.", "Return slowly, don't let the weight drop.", "Breathe out as you curl."]
+      },
+      "note": {
+        "ar": "على Technogym اسمه Leg Curl. بيقوّي خلف الفخذ ومن غير حِمل على مقدمة الركبة.",
+        "en": "Called Leg Curl on Technogym. Strengthens the back of the thigh without loading the front of the knee."
+      },
+      "video": "seated leg curl machine proper form"
+    },
+    "chestPress": {
+      "anim": "chestPress",
+      "name": { "ar": "دفع الصدر على الجهاز", "en": "Chest press machine" },
+      "sets": { "ar": "1 × 12-15", "en": "1 × 12-15" },
+      "cues": {
+        "ar": ["ضهرك لازق في المسند.", "المقابض على مستوى الصدر.", "ادفع لقدام من غير ما تقفل كوعك.", "ازفر وإنت بتدفع."],
+        "en": ["Back flat against the pad.", "Handles at chest height.", "Press forward without locking your elbows.", "Breathe out as you press."]
+      },
+      "note": { "ar": "على Technogym اسمه Chest Press.", "en": "Called Chest Press on Technogym." },
+      "video": "seated chest press machine proper form"
+    },
+    "lowRow": {
+      "anim": "lowRow",
+      "name": { "ar": "سحب جالس", "en": "Low row" },
+      "sets": { "ar": "1 × 12-15", "en": "1 × 12-15" },
+      "cues": {
+        "ar": ["اقعد مفرود، والركبة مثنية شوية.", "اسحب الكوع لورا جنب ضلوعك.", "اقفل لوحي الكتف في الآخر.", "ازفر وإنت بتسحب."],
+        "en": ["Sit tall, knees softly bent.", "Pull elbows back past your ribs.", "Squeeze shoulder blades at the end.", "Breathe out as you pull."]
+      },
+      "note": { "ar": "على Technogym اسمه Low Row، وأحياناً Pulley.", "en": "Called Low Row on Technogym, sometimes Pulley." },
+      "video": "seated cable row proper form"
+    },
+    "gluteBridge": {
+      "anim": "gluteBridge",
+      "name": { "ar": "جسر الأرداف", "en": "Glute bridge" },
+      "sets": { "ar": "1 × 12", "en": "1 × 12" },
+      "cues": {
+        "ar": ["نام على ضهرك، رجلك مثنية والقدم على الأرض.", "ارفع وسطك واقفل الأرداف.", "ما تقوّسش أسفل ضهرك.", "انزل ببطء."],
+        "en": ["On your back, knees bent, feet flat.", "Lift your hips by squeezing your glutes.", "Don't arch your lower back.", "Lower slowly."]
+      },
+      "note": { "ar": "على مرتبة الأرض. من أحسن التمارين لحماية الركبة.", "en": "On a floor mat. One of the best moves for protecting the knee." },
+      "video": "glute bridge proper form beginners"
+    },
+    "birdDog": {
+      "anim": "birdDog",
+      "name": { "ar": "الكلب الطائر", "en": "Bird dog" },
+      "sets": { "ar": "1 × 6 لكل جانب", "en": "1 × 6 each side" },
+      "cues": {
+        "ar": ["على إيدك وركبتك، ضهرك مستوي.", "مدّ دراع ورجل عكسها مع بعض.", "الوسط ثابت ما يلفّش.", "اثبت ثانيتين وبدّل."],
+        "en": ["Hands and knees, back flat.", "Reach one arm and the opposite leg together.", "Keep hips level, no twisting.", "Hold two seconds, then switch."]
+      },
+      "note": { "ar": "حط مخدة أو مرتبة سميكة تحت ركبتك الشمال.", "en": "Put a cushion or thick mat under your left knee." },
+      "video": "bird dog exercise proper form"
+    },
+    "latPulldown": {
+      "anim": "latPulldown",
+      "name": { "ar": "سحب علوي", "en": "Lat pulldown" },
+      "sets": { "ar": "1 × 12-15", "en": "1 × 12-15" },
+      "cues": {
+        "ar": ["امسك البار أوسع من كتفك شوية.", "اسحب لحد أعلى صدرك.", "الكوع ينزل لتحت ناحية جنبك.", "ازفر وإنت بتسحب."],
+        "en": ["Grip a little wider than shoulders.", "Pull to your upper chest.", "Drive elbows down to your sides.", "Breathe out as you pull."]
+      },
+      "note": { "ar": "على Technogym ممكن تلاقيه باسم Lat Machine.", "en": "On Technogym it may be labelled Lat Machine." },
+      "video": "lat pulldown proper form beginners"
+    },
+    "hipThrust": {
+      "anim": "hipThrust",
+      "name": { "ar": "هيب ثرست", "en": "Hip thrust" },
+      "sets": { "ar": "1 × 12", "en": "1 × 12" },
+      "cues": {
+        "ar": ["أعلى ضهرك على المسند، القدم ثابتة على الأرض.", "ارفع وسطك لحد ما جسمك يبقى خط مستقيم.", "اقفل الأرداف فوق ثانية.", "ازفر وإنت طالع."],
+        "en": ["Upper back on the pad, feet planted.", "Drive hips up until your body is a straight line.", "Squeeze glutes for a second at the top.", "Breathe out as you rise."]
+      },
+      "note": {
+        "ar": "بدل القرفصاء عشان ركبتك. على Technogym اسمه Hip Thrust. لو مش موجود، اعمل جسر الأرداف على الأرض.",
+        "en": "Replaces the squat for your knee. Called Hip Thrust on Technogym. If there isn't one, do the floor glute bridge."
+      },
+      "video": "hip thrust machine proper form"
+    },
+    "rdl": {
+      "anim": "rdl",
+      "name": { "ar": "رفعة رومانية خفيفة", "en": "Light Romanian deadlift" },
+      "sets": { "ar": "1 × 10", "en": "1 × 10" },
+      "cues": {
+        "ar": ["دمبلز خفيفة قدام فخذك.", "زقّ وسطك لورا، والركبة مثنية شوية.", "ضهرك مفرود طول الحركة.", "اقفل الأرداف وإنت طالع، وازفر."],
+        "en": ["Light dumbbells in front of your thighs.", "Push hips back, knees softly bent.", "Back flat the whole time.", "Squeeze glutes to stand, breathe out."]
+      },
+      "note": { "ar": "أوزان حرة من الرف، مش جهاز.", "en": "Free weights from the rack, not a machine." },
+      "video": "romanian deadlift dumbbell beginners form"
+    },
+    "shoulderPress": {
+      "anim": "shoulderPress",
+      "name": { "ar": "دفع الكتف على الجهاز", "en": "Shoulder press machine" },
+      "sets": { "ar": "1 × 12", "en": "1 × 12" },
+      "cues": {
+        "ar": ["المقابض على مستوى كتفك.", "ادفع لفوق من غير ما تقفل كوعك.", "ما تقوّسش ضهرك.", "ازفر وإنت بتدفع."],
+        "en": ["Handles at shoulder height.", "Press up without locking your elbows.", "Don't arch your back.", "Breathe out as you press."]
+      },
+      "note": {
+        "ar": "بدل الصعود على درجة عشان ركبتك. على Technogym اسمه Shoulder Press. وزن خفيف، ودي أهم حركة تفتكر فيها ما تحبسش نفسك.",
+        "en": "Replaces the step-up for your knee. Called Shoulder Press on Technogym. Keep it light; this is where not holding your breath matters most."
+      },
+      "video": "seated shoulder press machine proper form"
+    },
+    "deadBug": {
+      "anim": "deadBug",
+      "name": { "ar": "الخنفساء الميتة", "en": "Dead bug" },
+      "sets": { "ar": "1 × 6 لكل جانب", "en": "1 × 6 each side" },
+      "cues": {
+        "ar": ["نام على ضهرك، دراعك لفوق، والركبة 90 درجة.", "نزّل دراع والرجل العكس ناحية الأرض.", "أسفل ضهرك لازق في الأرض.", "ارجع ببطء وبدّل."],
+        "en": ["On your back, arms up, knees at 90°.", "Lower one arm and the opposite leg.", "Lower back stays pressed down.", "Return slowly and switch."]
+      },
+      "video": "dead bug exercise proper form"
+    },
+    "brisk": {
+      "anim": "walk",
+      "name": { "ar": "مشي سريع", "en": "Brisk walk" },
+      "sets": { "ar": "20-30 دقيقة", "en": "20-30 min" },
+      "cues": {
+        "ar": ["أسرع من التمشية العادية.", "تقدر تتكلم بجمل قصيرة.", "لو مش هتخرج، امشي في مكانك."],
+        "en": ["Faster than a casual stroll.", "You can talk in short sentences.", "If you can't go out, march on the spot."]
+      },
+      "video": "brisk walking technique"
+    },
+    "bottleRow": {
+      "anim": "bottleRow",
+      "name": { "ar": "سحب بزجاجتين مياه", "en": "Water-bottle row" },
+      "sets": { "ar": "1 × 12-15", "en": "1 × 12-15" },
+      "cues": {
+        "ar": ["انحني لقدام من وسطك وضهرك مفرود.", "اسحب الزجاجتين ناحية ضلوعك.", "اقفل لوحي الكتف فوق.", "ازفر وإنت بتسحب."],
+        "en": ["Hinge forward at the hips, back flat.", "Pull the bottles toward your ribs.", "Squeeze shoulder blades at the top.", "Breathe out as you pull."]
+      },
+      "note": { "ar": "زجاجتين مياه مليانين أو شنطة فيها كتب.", "en": "Two full water bottles, or a bag with books." },
+      "video": "bent over dumbbell row beginners form"
+    },
+    "wallPushup": {
+      "anim": "wallPushup",
+      "name": { "ar": "ضغط على الحيطة", "en": "Wall push-up" },
+      "sets": { "ar": "1 × 12-15", "en": "1 × 12-15" },
+      "cues": {
+        "ar": ["إيدك على الحيطة على مستوى الكتف.", "جسمك خط مستقيم من راسك لرجلك.", "قرّب صدرك من الحيطة وارجع.", "ازفر وإنت بتزق."],
+        "en": ["Hands on the wall at shoulder height.", "Body in a straight line, head to heels.", "Bring your chest to the wall and push back.", "Breathe out as you push."]
+      },
+      "note": { "ar": "بديل دفع الصدر والكتف.", "en": "Home version of the chest and shoulder press." },
+      "video": "wall push up proper form"
+    },
+    "bottleHinge": {
+      "anim": "rdl",
+      "name": { "ar": "انحناء الوسط بزجاجتين", "en": "Water-bottle hip hinge" },
+      "sets": { "ar": "1 × 10", "en": "1 × 10" },
+      "cues": {
+        "ar": ["الزجاجتين قدام فخذك.", "زقّ وسطك لورا، والركبة مثنية شوية.", "ضهرك مفرود.", "اقفل الأرداف وإنت طالع، وازفر."],
+        "en": ["Bottles in front of your thighs.", "Push hips back, knees softly bent.", "Back flat.", "Squeeze glutes to stand, breathe out."]
+      },
+      "video": "hip hinge exercise beginners"
+    },
+    "calfRaise": {
+      "anim": "calfRaise",
+      "name": { "ar": "رفع الكعبين", "en": "Calf raise" },
+      "sets": { "ar": "1 × 15", "en": "1 × 15" },
+      "cues": {
+        "ar": ["امسك كرسي أو حيطة.", "اطلع على مشط رجلك.", "اثبت ثانية فوق.", "نزّل الكعب ببطء."],
+        "en": ["Hold a chair or wall.", "Rise onto the balls of your feet.", "Pause a second at the top.", "Lower your heels slowly."]
+      },
+      "note": { "ar": "تقريباً من غير أي حِمل على الركبة.", "en": "Almost no load on the knee." },
+      "video": "standing calf raise proper form"
+    },
+    "chinTuck": {
+      "anim": "chinTuck",
+      "name": { "ar": "سحب الدقن", "en": "Chin tuck" },
+      "sets": { "ar": "10 مرات", "en": "10 reps" },
+      "cues": {
+        "ar": ["اقعد مفرود.", "رجّع دقنك لورا في خط مستقيم.", "عينك على قدام، ما توطيش راسك.", "اثبت ثانيتين."],
+        "en": ["Sit tall.", "Glide your chin straight back.", "Eyes level, don't tip your head down.", "Hold two seconds."]
+      },
+      "video": "chin tuck exercise neck posture"
+    },
+    "neckRot": {
+      "anim": "neckRot",
+      "name": { "ar": "لف الرقبة", "en": "Neck rotation" },
+      "sets": { "ar": "5 لكل جانب", "en": "5 each side" },
+      "cues": {
+        "ar": ["كتفك مرتخي.", "لف راسك لجنب بالراحة.", "لحد ما تحس بشد خفيف بس.", "ارجع للنص ولف الناحية التانية."],
+        "en": ["Shoulders relaxed.", "Turn your head slowly to one side.", "Only as far as feels comfortable.", "Back to centre, then the other side."]
+      },
+      "video": "neck rotation stretch"
+    },
+    "chestStretch": {
+      "anim": "chestStretch",
+      "name": { "ar": "فرد الصدر", "en": "Chest stretch" },
+      "sets": { "ar": "30 ثانية", "en": "30 sec" },
+      "cues": {
+        "ar": ["اشبك إيدك ورا ضهرك.", "رجّع كتفك لورا ولتحت.", "طلّع صدرك لقدام شوية.", "اتنفس عادي."],
+        "en": ["Clasp your hands behind your back.", "Roll shoulders back and down.", "Lift your chest slightly.", "Breathe normally."]
+      },
+      "video": "standing chest stretch hands behind back"
+    },
+    "seatedTwist": {
+      "anim": "seatedTwist",
+      "name": { "ar": "لفة الضهر جالساً", "en": "Seated twist" },
+      "sets": { "ar": "5 لكل جانب", "en": "5 each side" },
+      "cues": {
+        "ar": ["اقعد مفرود ورجلك على الأرض.", "لف الجزء اللي فوق لجنب.", "وسطك ثابت لقدام.", "اثبت شوية وبدّل."],
+        "en": ["Sit tall, feet flat.", "Rotate your upper body to one side.", "Hips stay facing forward.", "Hold briefly, then switch."]
+      },
+      "video": "seated spinal twist office stretch"
+    },
+    "catCow": {
+      "anim": "catCow",
+      "name": { "ar": "القطة والبقرة", "en": "Cat-cow" },
+      "sets": { "ar": "8 مرات", "en": "8 reps" },
+      "cues": {
+        "ar": ["على إيدك وركبتك.", "قوّس ضهرك لفوق (القطة).", "وبعدين نزّله بالراحة (البقرة).", "تحرك مع نفسك."],
+        "en": ["On hands and knees.", "Round your back up (cat).", "Then gently let it dip (cow).", "Move with your breath."]
+      },
+      "note": { "ar": "حط مخدة تحت ركبتك.", "en": "Put a cushion under your knees." },
+      "video": "cat cow stretch proper form"
+    },
+    "hipFlexor": {
+      "anim": "hipFlexor",
+      "name": { "ar": "فرد مقدمة الفخذ", "en": "Hip flexor stretch" },
+      "sets": { "ar": "30 ثانية لكل جانب", "en": "30 sec each side" },
+      "cues": {
+        "ar": ["ركبة على الأرض والتانية قدام.", "زقّ وسطك لقدام بالراحة.", "جسمك مفرود، ما تميلش.", "هتحس بالشد قدام الفخذ اللي ورا."],
+        "en": ["One knee down, the other foot forward.", "Shift your hips gently forward.", "Stay upright, don't lean.", "Feel it at the front of the back hip."]
+      },
+      "note": { "ar": "لازم مخدة تحت الركبة اللي على الأرض، خصوصاً الشمال.", "en": "Use a cushion under the kneeling knee, especially the left." },
+      "video": "kneeling hip flexor stretch"
+    },
+    "hamstring": {
+      "anim": "hamstring",
+      "name": { "ar": "فرد خلف الفخذ", "en": "Hamstring stretch" },
+      "sets": { "ar": "30 ثانية لكل جانب", "en": "30 sec each side" },
+      "cues": {
+        "ar": ["اقعد ورجل مفرودة والتانية مثنية.", "انحني لقدام من وسطك وضهرك مفرود.", "مدّ إيدك ناحية رجلك المفرودة.", "وقّف عند شد مريح، من غير هزّ."],
+        "en": ["Sit with one leg straight, the other bent.", "Hinge forward from the hips, back flat.", "Reach toward the straight leg.", "Stop at a comfortable stretch, no bouncing."]
+      },
+      "video": "seated hamstring stretch"
+    },
+    "hourly": {
+      "anim": "walk",
+      "name": { "ar": "قوم امشي", "en": "Get up and walk" },
+      "sets": { "ar": "2-5 دقايق كل ساعة", "en": "2-5 min every hour" },
+      "cues": {
+        "ar": ["حط تنبيه لو بتنسى.", "قوم هات مياه أو اتمشى.", "لف كتفك وحرّك إيدك."],
+        "en": ["Set a reminder if you forget.", "Get water or take a short walk.", "Roll your shoulders, shake out your hands."]
+      },
+      "video": "desk worker movement breaks"
+    },
+    "pelvicFloor": {
+      "anim": "pelvicFloor",
+      "name": { "ar": "شد قاع الحوض", "en": "Pelvic floor squeeze" },
+      "sets": { "ar": "1 × 8-10", "en": "1 × 8-10" },
+      "cues": {
+        "ar": ["اشد العضلات اللي بتمنع بيها البول أو الغازات.", "اثبت 3-5 ثواني وارخي نفس المدة.", "اتنفس عادي.", "ما تشدّش البطن أو الأرداف معاها."],
+        "en": ["Squeeze the muscles you'd use to stop urine or wind.", "Hold 3-5 seconds, relax for the same.", "Keep breathing normally.", "Don't tighten your stomach or glutes with it."]
+      },
+      "video": "pelvic floor exercises for men"
+    },
+    "breathing": {
+      "anim": "breathing",
+      "name": { "ar": "تنفس من البطن", "en": "Belly breathing" },
+      "sets": { "ar": "5-8 أنفاس", "en": "5-8 breaths" },
+      "cues": {
+        "ar": ["إيد على بطنك.", "شهيق بطيء من مناخيرك، البطن تطلع مش الصدر.", "زفير أطول من الشهيق.", "لو دخت وقّف."],
+        "en": ["One hand on your belly.", "Breathe in slowly through your nose, belly rises.", "Breathe out longer than you breathed in.", "Stop if you feel lightheaded."]
+      },
+      "video": "diaphragmatic breathing exercise"
+    }
+  }
+}
